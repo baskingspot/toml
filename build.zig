@@ -4,12 +4,18 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
+    // stdx's `utf8` finds the first byte that breaks a source in one pass.
+    // First-party, and part of the module: a consumer resolves it through
+    // this import.
+    const stdx = b.dependency("stdx", .{ .target = target, .optimize = optimize });
+
     // The one exported module. Everything below is a developer step, so a
     // consumer's fetch graph stops at this module.
     const mod = b.addModule("toml", .{
         .root_source_file = b.path("src/root.zig"),
         .target = target,
         .optimize = optimize,
+        .imports = &.{.{ .name = "stdx", .module = stdx.module("stdx") }},
     });
 
     if (b.pkg_hash.len != 0) return;

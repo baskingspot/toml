@@ -5,6 +5,12 @@ All notable changes to toml are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The parser depends on `stdx`. `stdx.utf8.validUpTo` finds the first byte
+  that breaks the source in one pass, so a source that is not valid UTF-8 is
+  no longer walked twice, and a consumer fetches `stdx` with the package.
+
 ## [0.3.0] - 2026-11-16
 
 ### Changed

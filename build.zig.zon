@@ -11,6 +11,10 @@
             .hash = "testingx-0.6.0-ib95-yaGAwC1_nvSTOk8ktbCgVfBtDAVTCjNKgXRxBeo",
             .lazy = true,
         },
+        .stdx = .{
+            .url = "git+https://github.com/baskingspot/stdx#7d9a736cc1711f5176011b121e0d35dbc499b563",
+            .hash = "stdx-0.6.0-CcWegjd2EwDgCN6IBYSUQ7jijMK-M5z3k2PInJEcdxE2",
+        },
     },
     .paths = .{
         "build.zig",
