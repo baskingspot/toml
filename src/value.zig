@@ -1,12 +1,12 @@
 //! The value tree: what a document holds and what the writer emits.
 
 const std = @import("std");
-const mem = std.mem;
-const meta = std.meta;
-const Allocator = mem.Allocator;
-const testing = std.testing;
-const math = std.math;
 const ArenaAllocator = std.heap.ArenaAllocator;
+const math = std.math;
+const mem = std.mem;
+const Allocator = mem.Allocator;
+const meta = std.meta;
+const testing = std.testing;
 
 const Datetime = @import("Datetime.zig");
 

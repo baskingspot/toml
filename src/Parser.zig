@@ -1,16 +1,17 @@
 //! The TOML 1.1.0 parser: source bytes in, value tree out, or a diagnostic.
 
 const std = @import("std");
-const testing = std.testing;
-const stdx = @import("stdx");
-const mem = std.mem;
-const math = std.math;
 const ascii = std.ascii;
+const math = std.math;
+const mem = std.mem;
 const Allocator = mem.Allocator;
+const testing = std.testing;
 
-const Array = @import("value.zig").Array;
+const stdx = @import("stdx");
+
 const Datetime = @import("Datetime.zig");
 const Diagnostics = @import("Diagnostics.zig");
+const Array = @import("value.zig").Array;
 const Table = @import("value.zig").Table;
 const Value = @import("value.zig").Value;
 

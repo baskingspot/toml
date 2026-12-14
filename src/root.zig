@@ -7,13 +7,14 @@
 //! tree.
 
 const std = @import("std");
+const ArenaAllocator = std.heap.ArenaAllocator;
 const Io = std.Io;
 const Allocator = std.mem.Allocator;
 const testing = std.testing;
-const ArenaAllocator = std.heap.ArenaAllocator;
 
-/// An array, with its elements in document order.
-pub const Array = @import("value.zig").Array;
+const Parser = @import("Parser.zig");
+const Writer = @import("Writer.zig");
+
 /// One of the four TOML datetime forms, down to the nanosecond.
 pub const Datetime = @import("Datetime.zig");
 /// Where a parse failed: the bytes, the position, and a message. The caller
@@ -21,12 +22,12 @@ pub const Datetime = @import("Datetime.zig");
 pub const Diagnostics = @import("Diagnostics.zig");
 /// Byte offsets into the source: the first offending byte and one past the last.
 pub const Span = Diagnostics.Span;
-const Parser = @import("Parser.zig");
+/// An array, with its elements in document order.
+pub const Array = @import("value.zig").Array;
 /// A table, with its keys in the order the document declared them.
 pub const Table = @import("value.zig").Table;
 /// A TOML value: a table, an array, a scalar, or a datetime.
 pub const Value = @import("value.zig").Value;
-const Writer = @import("Writer.zig");
 
 /// What a parse can return: the allocator failed, or the source breaks the
 /// grammar. On `error.SyntaxError`, the `Diagnostics` the caller passed says

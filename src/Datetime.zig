@@ -9,8 +9,8 @@
 
 const std = @import("std");
 const assert = std.debug.assert;
-const testing = std.testing;
 const Io = std.Io;
+const testing = std.testing;
 const time = std.time;
 
 const Datetime = @This();

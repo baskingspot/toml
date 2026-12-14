@@ -1,11 +1,11 @@
 //! TOML text for a value tree.
 
 const std = @import("std");
-const testing = std.testing;
+const ArenaAllocator = std.heap.ArenaAllocator;
 const Io = std.Io;
 const math = std.math;
 const mem = std.mem;
-const ArenaAllocator = std.heap.ArenaAllocator;
+const testing = std.testing;
 
 const Array = @import("value.zig").Array;
 const Table = @import("value.zig").Table;
