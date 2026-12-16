@@ -65,7 +65,7 @@ exe.root_module.addImport("toml", toml.module("toml"));
 just ci
 ```
 
-`nix develop` provides the toolchain and the site tools. `just` lists the recipes, and `just ci` runs what CI runs: the tests, the conformance corpus, lint, and the site build. `just guide` serves the guide with live reload, `just doc` builds the whole site into `zig-out/site/toml/`, and `just fuzz` runs the parser over arbitrary bytes.
+Direnv loads the dev shell from `.envrc`, which provides the toolchain and the site tools. `just` lists the recipes, and `just ci` runs what CI runs: the tests, the conformance corpus, lint, and the site build. `just guide` serves the guide with live reload, `just doc` builds the whole site into `zig-out/site/toml/`, and `just fuzz` runs the parser over arbitrary bytes.
 
 The conformance target is the vendored corpus in [`test/toml-test/`](test/toml-test/README.md), selected by its `files-toml-1.1.0` manifest. `just test` runs all of it: every valid document parses and matches its tagged-JSON expectation, every invalid document is rejected, and every valid document survives a write and a re-parse.
 

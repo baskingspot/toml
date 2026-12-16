@@ -8,7 +8,7 @@ TOML 1.1 in Zig: a strict parser, a value tree, and a writer. The parser reads 1
 
 ## Environment
 
-Zig 0.17. The flake is the tool contract, from `baskingspot/nix`: `nix develop` provides Zig 0.17, `ziglint`, `baskingspot-lint`, and the base tools, and nothing comes from the system PATH. The justfile is the command interface: `just test`, `just check`, `just lint`, `just ci`. CI runs `just ci` on the default shell. Run `just fmt` before you commit.
+Zig 0.17. The flake is the tool contract, from `baskingspot/nix`: direnv loads the dev shell from `.envrc`, which provides Zig 0.17, `ziglint`, `baskingspot-lint`, and the base tools, and nothing comes from the system PATH. The shell is already in it, so run commands directly. For another directory's dev shell, use `direnv exec <dir> <command>`. The justfile is the command interface: `just test`, `just check`, `just lint`, `just ci`. CI runs `just ci` on the default shell. Run `just fmt` before you commit.
 
 Tests run under testingx, the org's test runner, a lazy dependency. Every `addTest` carries `.test_runner = .{ .path = dep.path("src/runner.zig"), .mode = .simple }`; the runner picks and prints its own seed. Fuzz mode stays on the built-in runner, because testingx rejects it. Do not re-add the built-in runner to the test steps.
 
