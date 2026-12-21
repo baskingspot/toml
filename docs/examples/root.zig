@@ -108,11 +108,11 @@ test "walk an array of tables" {
 }
 
 test "parse and write a datetime" {
-    const when = try toml.Datetime.parse("1979-05-27T07:32:00Z");
+    const when: toml.Datetime = try .parse("1979-05-27T07:32:00Z");
     try testing.expectEqual(@as(i16, 0), when.offset_minutes);
     try testing.expectEqual(toml.Datetime.Kind.offset, when.kind);
 
-    const minute = try toml.Datetime.parse("07:32");
+    const minute: toml.Datetime = try .parse("07:32");
     try testing.expectEqual(@as(u8, 0), minute.second);
 
     var buffer: [32]u8 = undefined;
