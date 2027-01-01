@@ -10,6 +10,7 @@
 //! else gets a clear file-not-found instead of a false pass.
 
 const std = @import("std");
+const mem = std.mem;
 const testing = std.testing;
 
 const toml = @import("toml");
@@ -164,7 +165,7 @@ test "the valid corpus round-trips through the writer" {
         // has nothing left to normalize.
         var again: std.Io.Writer.Allocating = .init(allocator);
         try toml.stringify(second.root, &again.writer);
-        if (!std.mem.eql(u8, output.written(), again.written())) {
+        if (!mem.eql(u8, output.written(), again.written())) {
             try report(entry.path, null, "the writer is not stable across a second pass", .{});
             failures += 1;
         }
@@ -177,16 +178,16 @@ test "the valid corpus round-trips through the writer" {
 
 // Corpus access
 
-fn readManifest(allocator: std.mem.Allocator) ![]Entry {
+fn readManifest(allocator: mem.Allocator) ![]Entry {
     const bytes = try readFile(allocator, manifest);
     var entries: std.ArrayList(Entry) = .empty;
-    var lines = std.mem.splitScalar(u8, bytes, '\n');
+    var lines = mem.splitScalar(u8, bytes, '\n');
     while (lines.next()) |line| {
         if (line.len == 0) continue;
-        if (!std.mem.endsWith(u8, line, ".toml")) continue;
-        const valid = std.mem.startsWith(u8, line, "valid/");
+        if (!mem.endsWith(u8, line, ".toml")) continue;
+        const valid = mem.startsWith(u8, line, "valid/");
         const expected = if (valid)
-            try std.mem.concat(allocator, u8, &.{ line[0 .. line.len - ".toml".len], ".json" })
+            try mem.concat(allocator, u8, &.{ line[0 .. line.len - ".toml".len], ".json" })
         else
             null;
         try entries.append(allocator, .{ .path = line, .expected = expected, .valid = valid });
@@ -194,7 +195,7 @@ fn readManifest(allocator: std.mem.Allocator) ![]Entry {
     return entries.toOwnedSlice(allocator);
 }
 
-fn readFile(allocator: std.mem.Allocator, path: []const u8) ![]u8 {
+fn readFile(allocator: mem.Allocator, path: []const u8) ![]u8 {
     const full = try allocator.print("{s}/{s}", .{ corpus, path });
     return std.Io.Dir.cwd().readFileAlloc(
         testing.io,
@@ -293,15 +294,15 @@ fn expectScalar(
 ) !void {
     switch (actual) {
         .string => |text| {
-            if (!std.mem.eql(u8, kind, "string")) {
+            if (!mem.eql(u8, kind, "string")) {
                 return report(path, key, "expected type {s}, found string", .{kind});
             }
-            if (!std.mem.eql(u8, text, value)) {
+            if (!mem.eql(u8, text, value)) {
                 return report(path, key, "expected {s}, found {s}", .{ value, text });
             }
         },
         .integer => |number| {
-            if (!std.mem.eql(u8, kind, "integer")) {
+            if (!mem.eql(u8, kind, "integer")) {
                 return report(path, key, "expected type {s}, found integer", .{kind});
             }
             const wanted = std.fmt.parseInt(i64, value, 10) catch {
@@ -312,7 +313,7 @@ fn expectScalar(
             }
         },
         .float => |number| {
-            if (!std.mem.eql(u8, kind, "float")) {
+            if (!mem.eql(u8, kind, "float")) {
                 return report(path, key, "expected type {s}, found float", .{kind});
             }
             const wanted = std.fmt.parseFloat(f64, value) catch {
@@ -327,7 +328,7 @@ fn expectScalar(
             }
         },
         .boolean => |flag| {
-            if (!std.mem.eql(u8, kind, "bool")) {
+            if (!mem.eql(u8, kind, "bool")) {
                 return report(path, key, "expected type {s}, found bool", .{kind});
             }
             if ((value[0] == 't') != flag) {
@@ -344,7 +345,7 @@ fn expectScalar(
                 .local_date => "date-local",
                 .local_time => "time-local",
             };
-            if (!std.mem.eql(u8, kind, wanted_kind)) {
+            if (!mem.eql(u8, kind, wanted_kind)) {
                 return report(path, key, "expected type {s}, found {s}", .{ kind, wanted_kind });
             }
             const wanted = toml.Datetime.parse(value) catch {

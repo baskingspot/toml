@@ -2,6 +2,7 @@
 //! A guide page cannot show code that does not build.
 
 const std = @import("std");
+const heap = std.heap;
 const testing = std.testing;
 
 const toml = @import("toml");
@@ -44,7 +45,7 @@ test "a bad document comes back with its position" {
 }
 
 test "the leaky variant uses the caller's arena" {
-    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    var arena: heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
 
     const document = try toml.parseFromSliceLeaky(arena.allocator(), source, .{});
@@ -53,7 +54,7 @@ test "the leaky variant uses the caller's arena" {
 }
 
 test "read a value by its tag" {
-    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    var arena: heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
 
     const document = try toml.parseFromSlice(arena.allocator(), source, .{});
@@ -78,7 +79,7 @@ test "read a value by its tag" {
 }
 
 test "build a table by hand" {
-    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    var arena: heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
 
     var table: toml.Table = .empty;
@@ -91,7 +92,7 @@ test "build a table by hand" {
 }
 
 test "walk an array of tables" {
-    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    var arena: heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
 
     const text =
@@ -122,7 +123,7 @@ test "parse and write a datetime" {
 }
 
 test "write a document and read it back" {
-    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    var arena: heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
 
     const first = try toml.parseFromSlice(arena.allocator(), source, .{});
